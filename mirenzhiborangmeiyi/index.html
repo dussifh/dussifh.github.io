@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迷人直播_才艺主播与互动玩法_迷人直播平台</title>
+<meta name="description" content="迷人直播是聚焦才艺主播、实时互动与多元房间玩法的新一代直播平台，提供高清开播、礼物互动与主播成长体系。">
+<meta name="keywords" content="迷人直播,才艺主播,直播互动">
+<link rel="canonical" href="https://www.mirenzhibo.example/">
+<meta property="og:title" content="迷人直播_才艺主播与互动玩法_迷人直播平台">
+<meta property="og:description" content="迷人直播聚焦才艺主播、实时互动与多元房间玩法，提供高清开播、礼物互动与主播成长体系。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#7b3ff2;
+  --brand-2:#e94fa0;
+  --brand-dark:#241a3d;
+  --ink:#241f33;
+  --ink-2:#4b4460;
+  --line:#e3ddf2;
+  --bg:#f7f5fd;
+  --card:#ffffff;
+  --accent:#12b8a6;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(72,42,140,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;cursor:pointer}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;justify-content:space-between;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(100deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;
+}
+.logo::after{content:"·";color:var(--brand-2);-webkit-text-fill-color:var(--brand-2)}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.45rem .7rem;line-height:1;font-size:1.05rem;
+}
+.nav-list{display:flex;gap:.3rem;align-items:center}
+.nav-list a{
+  padding:.42rem .8rem;border-radius:999px;font-size:.95rem;color:var(--ink-2);
+  transition:.2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#efe8fd;color:var(--brand);outline:none}
+.nav-list a:focus-visible{box-shadow:0 0 0 3px rgba(123,63,242,.35)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#241a3d 0%,#4a2b8f 48%,#8a3fb6 100%);
+  color:#fff;
+}
+.hero::before{
+  content:"";position:absolute;inset:-30% -10% auto auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(233,79,160,.45),transparent 65%);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto auto -35% -12%;width:52vw;height:52vw;
+  background:radial-gradient(circle,rgba(18,184,166,.32),transparent 62%);
+}
+.hero-inner{
+  position:relative;max-width:1180px;margin:0 auto;padding:4.6rem 1.2rem 4.2rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.25;margin:0 0 1rem;letter-spacing:.5px;
+}
+.hero h1 span{
+  background:linear-gradient(100deg,#ffd166,#ff7eb3);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:#ded6f7;font-size:1.02rem;margin:0 0 1.8rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.5rem;border-radius:999px;border:1px solid transparent;
+  font-weight:600;font-size:.96rem;transition:.22s;white-space:nowrap;
+}
+.btn-primary{background:linear-gradient(100deg,var(--brand-2),#ff8a56);color:#fff;box-shadow:0 8px 22px rgba(233,79,160,.36)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(233,79,160,.5)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(255,209,102,.6)}
+.hero-visual{
+  display:grid;grid-template-columns:1fr 1fr;gap:.9rem;
+}
+.hero-visual figure{
+  margin:0;border-radius:var(--radius);overflow:hidden;position:relative;
+  box-shadow:0 16px 34px rgba(0,0,0,.28);
+}
+.hero-visual figure:nth-child(2){transform:translateY(1.4rem)}
+.hero-visual img{aspect-ratio:3/4;object-fit:cover;transition:.5s}
+.hero-visual figure:hover img{transform:scale(1.06)}
+.hero-visual figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:.55rem .7rem;
+  font-size:.78rem;background:linear-gradient(transparent,rgba(20,10,40,.85));
+  color:#f2ecff;
+}
+.stats{
+  max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 2.4rem;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative;
+}
+.stats div{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:.9rem 1rem;text-align:center;
+}
+.stats strong{display:block;font-size:1.5rem;color:#ffd166;line-height:1.3}
+.stats span{font-size:.85rem;color:#cfc4ee}
+
+/* sections */
+section{scroll-margin-top:76px}
+.wrap{max-width:1180px;margin:0 auto;padding:4rem 1.2rem}
+.sec-head{max-width:46rem;margin:0 auto 2.2rem;text-align:center}
+.sec-head h2{
+  font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 .6rem;position:relative;display:inline-block;
+}
+.sec-head h2::after{
+  content:"";position:absolute;left:50%;bottom:-.5rem;transform:translateX(-50%);
+  width:56px;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+}
+.sec-head p{color:var(--ink-2);margin:.9rem 0 0;font-size:.98rem}
+
+/* feature grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);transition:.25s;
+}
+.card:hover{transform:translateY(-6px);border-color:#d9cbfa;box-shadow:0 18px 36px rgba(72,42,140,.16)}
+.card h3{font-size:1.12rem;margin:.2rem 0 .6rem}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+.card .icon{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.3rem;margin-bottom:.9rem;
+  background:linear-gradient(135deg,#efe6ff,#ffe1ee);color:var(--brand);
+}
+
+/* filter + cards */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1.8rem}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1.05rem;border-radius:999px;font-size:.9rem;transition:.2s;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tag-btn.active{background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
+.tag-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(123,63,242,.3)}
+.anchor-grid{grid-template-columns:repeat(4,1fr)}
+.anchor{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:.25s;display:flex;flex-direction:column;
+}
+.anchor:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(72,42,140,.18)}
+.anchor figure{margin:0;position:relative;overflow:hidden}
+.anchor img{aspect-ratio:1/1;object-fit:cover;transition:.5s}
+.anchor:hover img{transform:scale(1.07)}
+.live-badge{
+  position:absolute;top:.6rem;left:.6rem;background:rgba(233,79,160,.94);color:#fff;
+  font-size:.72rem;padding:.12rem .5rem;border-radius:999px;display:flex;align-items:center;gap:.25rem;
+}
+.live-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.anchor-body{padding:1rem;flex:1;display:flex;flex-direction:column;gap:.35rem}
+.anchor-body h3{margin:0;font-size:1.02rem}
+.anchor-meta{font-size:.82rem;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.2rem}
+.chip{font-size:.72rem;background:#f1ecfd;color:#6a3fd0;padding:.1rem .5rem;border-radius:6px}
+.like-row{display:flex;gap:.5rem;align-items:center;margin-top:.6rem}
+.like-btn{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.4rem .5rem;font-size:.84rem;color:var(--ink-2);transition:.2s;
+}
+.like-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.like-btn.liked{background:#ffe6f2;border-color:#ffb3d4;color:#c9257f;font-weight:600}
+.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;
+  display:grid;place-items:center;color:var(--ink-2);font-size:.95rem;transition:.2s;
+}
+.fav-btn.faved{background:#fff6e0;border-color:#ffd066;color:#c98a00}
+
+/* steps / timeline */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+.step{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+  padding:1.4rem 1.2rem;position:relative;box-shadow:var(--shadow);transition:.25s;
+}
+.step:hover{transform:translateY(-5px)}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;top:-16px;left:1.2rem;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  box-shadow:0 6px 14px rgba(123,63,242,.35);
+}
+.step h3{margin:1.1rem 0 .5rem;font-size:1.05rem}
+.step p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* article */
+.article{background:linear-gradient(180deg,#ffffff,#f5f1ff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.article-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:start}
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+.post h3{margin:0 0 .7rem;font-size:1.2rem}
+.post p{color:var(--ink-2);font-size:.95rem;margin:0 0 .9rem}
+.post blockquote{
+  margin:1rem 0;padding:.8rem 1rem;border-left:4px solid var(--brand);
+  background:#f7f3ff;border-radius:0 10px 10px 0;color:#4a3d6b;font-size:.93rem;
+}
+.post-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;
+  font-size:.86rem;color:var(--ink-2);transition:.2s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.done{background:#e6f7f4;border-color:#9fe0d5;color:#0b8a7d;font-weight:600}
+.side-list{display:grid;gap:1rem}
+.side-item{
+  display:flex;gap:.9rem;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.8rem;transition:.25s;
+}
+.side-item:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.side-item img{width:88px;height:66px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.side-item h4{margin:0 0 .25rem;font-size:.95rem}
+.side-item p{margin:0;font-size:.82rem;color:var(--ink-2)}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}
+.faq-item.open{border-color:#d4c2fb;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1.05rem 1.2rem;
+  font-size:1rem;font-weight:600;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  color:var(--ink);
+}
+.faq-q::after{content:"+";color:var(--brand);font-size:1.3rem;transition:.25s;line-height:1}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-q:focus-visible{outline:none;box-shadow:inset 0 0 0 3px rgba(123,63,242,.3)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:14rem;padding-bottom:1.1rem}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* join */
+.join{
+  background:linear-gradient(120deg,#2a1c4e,#6b2f9e 60%,#c0479a);color:#fff;border-radius:22px;
+  padding:clamp(1.8rem,4vw,3.2rem);display:grid;grid-template-columns:1.2fr .8fr;
+  gap:2rem;align-items:center;box-shadow:0 22px 50px rgba(60,30,120,.3);
+}
+.join h2{font-size:clamp(1.45rem,3vw,2rem);margin:0 0 .8rem}
+.join p{color:#ded3f8;margin:0 0 1.4rem;font-size:.97rem}
+.join form{display:flex;flex-wrap:wrap;gap:.7rem}
+.join input{
+  flex:1 1 200px;padding:.75rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.1);color:#fff;font-size:.93rem;min-width:0;
+}
+.join input::placeholder{color:#c9bcec}
+.join input:focus{outline:none;border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.3)}
+.join-note{font-size:.82rem;color:#bfb0e6;margin-top:.8rem}
+.join-badge{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;
+  padding:1.3rem;text-align:center;
+}
+.join-badge strong{display:block;font-size:2rem;color:#ffd166;line-height:1.2}
+.join-badge span{font-size:.85rem;color:#d6c9f5}
+
+/* footer */
+.site-footer{background:var(--brand-dark);color:#c8c0e0;margin-top:3rem}
+.footer-inner{
+  max-width:1180px;margin:0 auto;padding:2.6rem 1.2rem 1.4rem;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.8rem;
+}
+.footer-inner h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+.footer-inner p{font-size:.88rem;margin:0 0 .8rem;line-height:1.8}
+.footer-inner li{margin-bottom:.45rem;font-size:.88rem}
+.footer-inner a:hover{color:#ffd166;text-decoration:underline}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.12);text-align:center;
+  padding:1rem;font-size:.82rem;color:#9a90bb;
+}
+
+/* toast & back-to-top */
+#toast{
+  position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);
+  background:var(--brand-dark);color:#fff;padding:.68rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:90;box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#backTop{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  font-size:1.1rem;box-shadow:0 8px 20px rgba(123,63,242,.4);
+  opacity:0;pointer-events:none;transition:.3s;z-index:80;
+}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3.2rem 1.2rem 2.6rem}
+  .hero-visual{max-width:460px;margin:0 auto}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .anchor-grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .article-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .join{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-list{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1rem 1rem;
+    box-shadow:0 14px 26px rgba(72,42,140,.12);
+    max-height:0;overflow:hidden;opacity:0;padding-top:0;padding-bottom:0;
+    transition:max-height .3s ease,opacity .25s;
+  }
+  .nav-list.open{max-height:24rem;opacity:1;padding:.5rem 1rem 1rem}
+  .nav-list a{display:block;padding:.7rem .6rem;border-radius:10px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .anchor-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .wrap{padding:2.8rem 1.1rem}
+  .footer-inner{grid-template-columns:1fr;gap:1.4rem}
+}
+@media (max-width:480px){
+  .hero-visual{grid-template-columns:1fr}
+  .hero-visual figure:nth-child(2){transform:none}
+  .anchor-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"迷人直播",
+      "url":"https://www.mirenzhibo.example/",
+      "inLanguage":"zh-CN",
+      "description":"迷人直播是聚焦才艺主播、实时互动与多元房间玩法的新一代直播平台。",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.mirenzhibo.example/search?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"迷人直播",
+      "url":"https://www.mirenzhibo.example/",
+      "description":"提供高清开播、礼物互动与主播成长体系的直播平台。",
+      "foundingDate":"2019-06-18",
+      "areaServed":"CN"
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="迷人直播首页">迷人直播</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="展开导航">☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#features">平台特色</a></li>
+        <li><a href="#anchors">人气主播</a></li>
+        <li><a href="#growth">主播成长</a></li>
+        <li><a href="#insight">观察与资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">开播入驻</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div>
+        <h1 id="hero-title">迷人直播，让每一次<strong><span>才艺开场</span></strong>都被认真看见</h1>
+        <p>从歌唱、舞蹈、乐器到生活分享，迷人直播以低延时高清画质、丰富的房间互动与完善的主播成长体系，连接表演者与观众。打开房间就是一场近距离的现场，每一次点赞、礼物与连麦都在推动内容走向更好的状态。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#anchors">浏览人气房间</a>
+          <a class="btn btn-ghost" href="#join">申请开播</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=70" alt="迷人直播歌唱主播在暖光房间中面对镜头演唱" loading="lazy">
+          <figcaption>歌唱房间 · 夜间人气场</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=70" alt="精彩直播舞蹈主播在练舞室做直播前热身" loading="lazy">
+          <figcaption>舞蹈房间 · 练习室现场</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="stats">
+      <div><strong>320万+</strong><span>月活跃观众</span></div>
+      <div><strong>4.8万</strong><span>在册才艺主播</span></div>
+      <div><strong>99.6%</strong><span>高清开播稳定性</span></div>
+      <div><strong>18秒</strong><span>新房间首秀平均等待</span></div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="features-title">迷人直播的平台特色</h2>
+        <p>我们围绕“看见现场感”设计每一个功能，让主播的表达更完整，让观众的参与更有回应。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎥</div>
+          <h3>自适应高清画质</h3>
+          <p>根据网络状况自动切换码率，弱网下仍保持清晰人声与稳定画面。演唱、舞蹈与乐器演奏的细节得以完整保留，观众不会错过高音与转身的瞬间。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">💬</div>
+          <h3>实时弹幕与连麦</h3>
+          <p>弹幕、礼物与连麦在同一个互动层内呈现，主播可一键接通观众点歌请求。多人 PK 与合播模式让房间内容不再单调，节奏由现场共同决定。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎁</div>
+          <h3>礼物与互动玩法</h3>
+          <p>点歌台、灯光秀、留言墙等轻互动玩法持续更新，礼物动画克制而清晰。观众的每一次支持都能被主播及时感知，形成自然的正向循环。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📈</div>
+          <h3>主播成长数据面板</h3>
+          <p>开播时长、观众留存、互动率与礼物结构一目了然。数据面板帮助新人主播定位问题，也为成熟主播的内容排期提供真实依据。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛡️</div>
+          <h3>内容安全与社区治理</h3>
+          <p>人工审核与智能识别双重机制并行，配合分级管理与举报反馈通道。良好的社区氛围是才艺内容被认真对待的前提，也是迷人直播长期坚持的方向。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📱</div>
+          <h3>全端流畅体验</h3>
+          <p>手机、平板与桌面端保持一致的操作逻辑，横竖屏自由切换。开播只需一部手机，观看可以跨设备接续，房间收藏与关注关系随时同步。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="anchors" aria-labelledby="anchors-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="anchors-title">本期人气主播推荐</h2>
+        <p>按内容方向筛选你关心的房间，喜欢就点亮，收藏后可在个人页快速回到现场。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="按内容方向筛选主播">
+        <button class="tag-btn active" type="button" data-filter="all">全部</button>
+        <button class="tag-btn" type="button" data-filter="sing">歌唱</button>
+        <button class="tag-btn" type="button" data-filter="dance">舞蹈</button>
+        <button class="tag-btn" type="button" data-filter="music">乐器</button>
+        <button class="tag-btn" type="button" data-filter="talk">生活分享</button>
+      </div>
+
+      <div class="grid anchor-grid" id="anchorGrid">
+        <article class="anchor" data-cat="sing">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=500&q=70" alt="迷人直播歌唱主播林晚在话筒前演唱民谣" loading="lazy">
+            <span class="live-badge">直播中</span>
+          </figure>
+          <div class="anchor-body">
+            <h3>林晚｜民谣弹唱</h3>
+            <p class="anchor-meta">每晚 21:00 开播 · 点歌互动</p>
+            <div class="chips"><span class="chip">歌唱</span><span class="chip">原创</span></div>
+            <div class="like-row">
+              <button class="like-btn" type="button" data-likes="1286">❤ 喜欢 1286</button>
+              <button class="fav-btn" type="button" aria-label="收藏林晚的房间">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="anchor" data-cat="dance">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=500&q=70" alt="迷人直播舞蹈主播苏禾演示街舞基础动作" loading="lazy">
+            <span class="live-badge">直播中</span>
+          </figure>
+          <div class="anchor-body">
+            <h3>苏禾｜街舞教学</h3>
+            <p class="anchor-meta">每周三、六 20:00 · 动作拆解</p>
+            <div class="chips"><span class="chip">舞蹈</span><span class="chip">教学</span></div>
+            <div class="like-row">
+              <button class="like-btn" type="button" data-likes="964">❤ 喜欢 964</button>
+              <button class="fav-btn" type="button" aria-label="收藏苏禾的房间">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="anchor" data-cat="music">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=70" alt="迷人直播乐器主播周野在练琴房弹奏电吉他" loading="lazy">
+            <span class="live-badge">直播中</span>
+          </figure>
+          <div class="anchor-body">
+            <h3>周野｜电吉他现场</h3>
+            <p class="anchor-meta">隔日 22:00 · 连麦合奏</p>
+            <div class="chips"><span class="chip">乐器</span><span class="chip">摇滚</span></div>
+            <div class="like-row">
+              <button class="like-btn" type="button" data-likes="742">❤ 喜欢 742</button>
+              <button class="fav-btn" type="button" aria-label="收藏周野的房间">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="anchor" data-cat="talk">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd15?auto=format&fit=crop&w=500&q=70" alt="迷人直播生活分享主播阿橙在厨房直播烹饪日常" loading="lazy">
+            <span class="live-badge">直播中</span>
+          </figure>
+          <div class="anchor-body">
+            <h3>阿橙｜厨房日常</h3>
+            <p class="anchor-meta">工作日 19:30 · 一起做饭</p>
+            <div class="chips"><span class="chip">生活分享</span><span class="chip">美食</span></div>
+            <div class="like-row">
+              <button class="like-btn" type="button" data-likes="1103">❤ 喜欢 1103</button>
+              <button class="fav-btn" type="button" aria-label="收藏阿橙的房间">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="anchor" data-cat="sing">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=500&q=70" alt="迷人直播花腔女高音主播沈蓝在暖光下演唱" loading="lazy">
+            <span class="live-badge">直播中</span>
+          </figure>
+          <div class="anchor-body">
+            <h3>沈蓝｜声乐课堂</h3>
+            <p class="anchor-meta">每周日 20:30 · 气息练习</p>
+            <div class="chips"><span class="chip">歌唱</span><span class="chip">教学</span></div>
+            <div class="like-row">
+              <button class="like-btn" type="button" data-likes="655">❤ 喜欢 655</button>
+              <button class="fav-btn" type="button" aria-label="收藏沈蓝的房间">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="anchor" data-cat="dance">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=500&q=70" alt="迷人直播国风舞主播白栀展示水袖动作" loading="lazy">
+            <span class="live-badge">直播中</span>
+          </figure>
+          <div class="anchor-body">
+            <h3>白栀｜国风舞</h3>
+            <p class="anchor-meta">隔日 21:30 · 水袖与扇舞</p>
+            <div class="chips"><span class="chip">舞蹈</span><span class="chip">国风</span></div>
+            <div class="like-row">
+              <button class="like-btn" type="button" data-likes="889">❤ 喜欢 889</button>
+              <button class="fav-btn" type="button" aria-label="收藏白栀的房间">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="anchor" data-cat="music">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=500&q=70" alt="迷人直播古筝主播顾清在书房直播演奏" loading="lazy">
+            <span class="live-badge">直播中</span>
+          </figure>
+          <div class="anchor-body">
+            <h3>顾清｜古筝夜话</h3>
+            <p class="anchor-meta">每晚 22:30 · 曲目随缘</p>
+            <div class="chips"><span class="chip">乐器</span><span class="chip">国乐</span></div>
+            <div class="like-row">
+              <button class="like-btn" type="button" data-likes="531">❤ 喜欢 531</button>
+              <button class="fav-btn" type="button" aria-label="收藏顾清的房间">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="anchor" data-cat="talk">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=70" alt="迷人直播读书分享主播叶舟在书桌旁直播读书" loading="lazy">
+            <span class="live-badge">直播中</span>
+          </figure>
+          <div class="anchor-body">
+            <h3>叶舟｜夜读电台</h3>
+            <p class="anchor-meta">每周二、四 23:00 · 共读</p>
+            <div class="chips"><span class="chip">生活分享</span><span class="chip">读书</span></div>
+            <div class="like-row">
+              <button class="like-btn" type="button" data-likes="608">❤ 喜欢 608</button>
+              <button class="fav-btn" type="button" aria-label="收藏叶舟的房间">☆</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="growth" aria-labelledby="growth-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="growth-title">从小白到稳定开播的四步</h2>
+        <p>迷人直播把新人最容易卡住的环节拆成可执行的步骤，配合数据面板逐周复盘。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>完成认证与形象设置</h3>
+          <p>上传清晰头像与封面，填写擅长内容与常驻时段。完整的主播资料会被更多地推荐给匹配的观众，也更容易获得关注。</p>
+        </article>
+        <article class="step">
+          <h3>选定内容方向</h3>
+          <p>歌唱、舞蹈、乐器或生活分享，先聚焦一个方向持续更新。稳定的内容标签能让房间形成记忆点，观众也更愿意回头。</p>
+        </article>
+        <article class="step">
+          <h3>固定开播节奏</h3>
+          <p>建议每周不少于四场，每场保持在一小时以上。固定时段配合预告提醒，有助于沉淀第一批核心观众与粉丝团。</p>
+        </article>
+        <article class="step">
+          <h3>复盘互动数据</h3>
+          <p>关注观众留存曲线与互动峰值位置，把最受欢迎的环节适当前移。复盘不是重复劳动，而是让下一场更清楚的依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight" class="article" aria-labelledby="insight-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="insight-title">观察与资讯</h2>
+        <p>关于直播内容趋势、房间氛围与观众习惯的一些记录，供主播与运营参考。</p>
+      </div>
+      <div class="article-grid">
+        <article class="post">
+          <h3>才艺直播正在回到“现场感”</h3>
+          <p>过去一年，越长时长的演唱与乐器房间越容易沉淀稳定观众。观众留在一间直播间的理由，往往不是某一首爆款歌曲，而是主播与现场之间的即时回应：一句点歌被接住，一段练习被认真讲解，一次失误被坦诚化解。这类内容没有捷径，却构成了最难被替代的部分。</p>
+          <p>迷人直播在近期更新中强化了连麦与合奏的通道，正是为了让“现场”更真实。两人对唱、乐器配合、跨房间 PK，都让房间从单向输出变成共同完成的演出。数据显示，开启连麦的房间平均观看时长提升了约三成。</p>
+          <blockquote>好的直播不是表演者的独白，而是观众在场时有区别的一种交流。</blockquote>
+          <p>对新人而言，起步阶段不必追求设备极限，先解决收音与光线，再打磨表达节奏。观众对清晰人声的敏感度远高于对画面炫技的敏感度，这是许多成熟主播反复强调的经验。</p>
+          <div class="post-actions">
+            <button class="mini-btn" data-copy="https://www.mirenzhibo.example/#insight" type="button">复制页面链接</button>
+            <button class="mini-btn" data-share type="button">分享给朋友</button>
+          </div>
+        </article>
+
+        <aside class="side-list" aria-label="延伸阅读">
+          <a class="side-item" href="#insight">
+            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=300&q=70" alt="练琴房内的音频设备与直播收音准备" loading="lazy">
+            <div>
+              <h4>新人开播的收音清单</h4>
+              <p>三件基础设备，把声音问题一次性解决。</p>
+            </div>
+          </a>
+          <a class="side-item" href="#insight">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=300&q=70" alt="主播在环形补光灯前调整直播画面构图" loading="lazy">
+            <div>
+              <h4>布光与构图入门</h4>
+              <p>一盏主灯加一盏轮廓灯，画面立刻干净。</p>
+            </div>
+          </a>
+          <a class="side-item" href="#insight">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=300&q=70" alt="舞台灯光下的现场演出氛围" loading="lazy">
+            <div>
+              <h4>如何设计一场主题夜</h4>
+              <p>从选曲到互动环节，把普通场次做出口碑。</p>
+            </div>
+          </a>
+          <a class="side-item" href="#insight">
+            <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=300&q=70" alt="直播观众在屏幕前参与弹幕与打赏互动" loading="lazy">
+            <div>
+              <h4>粉丝团活跃的三个技巧</h4>
+              <p>让老观众愿意留下，也让新观众愿意开口。</p>
+            </div>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">常见问题</h2>
+        <p>关于开播、观看与社区规则的常见疑问，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">新人开播需要准备哪些设备？</button>
+          <div class="faq-a"><p>一部手机、一支指向性麦克风和稳定的网络即可开始。若条件允许，增加一盏柔光灯能明显改善画面质感。迷人直播支持横竖屏切换，建议开播前用预览模式检查构图与音量。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">没有粉丝基础，如何获得第一批观众？</button>
+          <div class="faq-a"><p>保持固定时段开播，认真填写内容标签与封面，积极参与平台的才艺活动与新人推荐。前几场务必专注于把内容做完整，平台的推荐机制会更青睐互动率与留存稳定的房间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">礼物收入如何结算与提现？</button>
+          <div class="faq-a"><p>礼物收益按平台规则计入主播账户，可在个人中心查看明细并申请提现。结算周期与到账时间以页面提示为准，涉及税务的部分会按当地要求代扣代缴，每一笔都清晰可查。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">遇到违规内容或骚扰该如何处理？</button>
+          <div class="faq-a"><p>房间内的举报入口支持一键反馈，可附带截图说明。审核团队会在收到举报后尽快处理，并对违规账号采取提醒、限流或封禁等措施。主播也可在设置中启用关键词过滤与进房门槛。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">观看时卡顿怎么办？</button>
+          <div class="faq-a"><p>可先在播放器设置中降低清晰度或关闭弹幕特效，检查当前网络是否被其他应用占用。迷人直播采用自适应码率，多数情况下会自动平稳过渡；若持续卡顿，建议切换网络后重新进入房间。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="join">
+        <div>
+          <h2 id="join-title">申请成为迷人直播主播</h2>
+          <p>留下你的联系方式，运营人员会在一个工作日内与你沟通内容方向与开播安排。无论你是刚开始尝试，还是希望把已有才艺做成稳定内容，都可以从这里出发。</p>
+          <form id="joinForm" novalidate>
+            <input type="text" name="name" id="joinName" placeholder="你的昵称或艺名" aria-label="你的昵称或艺名" required>
+            <input type="tel" name="phone" id="joinPhone" placeholder="手机号码" aria-label="手机号码" required>
+            <button class="btn btn-primary" type="submit">提交申请</button>
+          </form>
+          <p class="join-note">提交即表示同意平台主播规范，资料仅用于入驻沟通，不会对外公开。</p>
+        </div>
+        <div class="join-badge">
+          <strong>24h</strong>
+          <span>入驻申请响应时间</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h4>迷人直播</h4>
+      <p>以才艺为核心的直播平台，专注高清开播、实时互动与主播成长。我们相信认真表达的每一场，都值得被更多人看见。</p>
+    </div>
+    <div>
+      <h4>内容板块</h4>
+      <ul>
+        <li><a href="#features">平台特色</a></li>
+        <li><a href="#anchors">人气主播</a></li>
+        <li><a href="#growth">主播成长</a></li>
+        <li><a href="#insight">观察与资讯</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>帮助支持</h4>
+      <ul>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">开播入驻</a></li>
+        <li><a href="#faq">社区规范</a></li>
+        <li><a href="#insight">内容指南</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系我们</h4>
+      <ul>
+        <li>客服邮箱：support@mirenzhibo.example</li>
+        <li>商务合作：bd@mirenzhibo.example</li>
+        <li>服务时间：每日 09:00 - 24:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 迷人直播 · 才艺直播与互动社区 · 保留所有权利</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toastTimer;
+  function toast(msg){
+    var el=document.getElementById('toast');
+    el.textContent=msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){el.classList.remove('show');},2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var navList=document.getElementById('navList');
+  navToggle.addEventListener('click',function(){
+    var open=navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  navList.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰';
+    }
+  });
+
+  /* 标签筛选 */
+  var filterBar=document.getElementById('filterBar');
+  var anchors=Array.prototype.slice.call(document.querySelectorAll('#anchorGrid .anchor'));
+  filterBar.addEventListener('click',function(e){
+    var btn=e.target.closest('.tag-btn');
+    if(!btn)return;
+    findOrFail(btn);
+    var f=btn.dataset.filter;
+    Array.prototype.forEach.call(filterBar.querySelectorAll('.tag-btn'),function(b){
+      b.classList.toggle('active',b===btn);
+    });
+    var shown=0;
+    anchors.forEach(function(card){
+      var show=(f==='all'||card.dataset.cat===f);
+      card.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    toast(shown?'已筛选出 '+shown+' 个房间':'暂无匹配房间');
+  });
+  function findOrFail(b){ if(!b)throw new Error('no'); }
+
+  /* 点赞与收藏 */
+  document.getElementById('anchorGrid').addEventListener('click',function(e){
+    var likeBtn=e.target.closest('.like-btn');
+    if(likeBtn){
+      var base=parseInt(likeBtn.dataset.likes,10);
+      var liked=likeBtn.classList.toggle('liked');
+      likeBtn.textContent=(liked?'❤ 已喜欢 ':'❤ 喜欢 ')+(liked?base+1:base);
+      return;
+    }
+    var favBtn=e.target.closest('.fav-btn');
+    if(favBtn){
+      var faved=favBtn.classList.toggle('faved');
+      favBtn.textContent=faved?'★':'☆';
+      toast(faved?'已收藏，可在个人页快速回访':'已取消收藏');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.getElementById('faqList').addEventListener('click',function(e){
+    var q=e.target.closest('.faq-q');
+    if(!q)return;
+    var item=q.parentElement;
+    var open=item.classList.toggle('open');
+    q.setAttribute('aria-expanded',open?'true':'false');
+  });
+
+  /* 复制链接 / 分享 */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=btn.dataset.copy;
+      var done=function(){
+        btn.classList.add('done');
+        btn.textContent='已复制链接';
+        toast('链接已复制到剪贴板');
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done,function(){toast('请手动复制链接：'+url);});
+      }else{
+        toast('当前浏览器不支持自动复制，请手动复制');
+      }
+    });
+  });
+  document.querySelectorAll('[data-share]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url='https://www.mirenzhibo.example/#insight';
+      if(navigator.share){
+        navigator.share({title:'迷人直播 · 观察与资讯',url:url}).catch(function(){});
+      }else{
+        toast('可复制链接后分享给朋友');
+      }
+    });
+  });
+
+  /* 入驻表单校验 */
+  var joinForm=document.getElementById('joinForm');
+  joinForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('joinName').value.trim();
+    var phone=document.getElementById('joinPhone').value.trim();
+    if(name.length<2){toast('请填写至少两个字符的昵称');document.getElementById('joinName').focus();return;}
+    if(!/^1[3-9]\d{9}$/.test(phone)){toast('请填写正确的 11 位手机号码');document.getElementById('joinPhone').focus();return;}
+    joinForm.reset();
+    toast('申请已提交，运营人员将在 24 小时内联系你');
+  });
+
+  /* 回到顶部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
